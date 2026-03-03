@@ -1,0 +1,222 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Pretendard', sans-serif;
+}
+
+body {
+    background-color: #e0e5ec;
+    color: #4b5563;
+    padding: 2rem;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.neumorphic {
+    background: #e0e5ec;
+    box-shadow: 9px 9px 16px rgb(163, 177, 198, 0.6), -9px -9px 16px rgba(255, 255, 255, 0.5);
+    border-radius: 20px;
+    padding: 2rem;
+    transition: all 0.3s ease;
+}
+
+.neumorphic:hover {
+    box-shadow: 12px 12px 20px rgb(163, 177, 198, 0.7), -12px -12px 20px rgba(255, 255, 255, 0.6);
+}
+
+.neumorphic-inner {
+    background: #e0e5ec;
+    box-shadow: inset 6px 6px 10px 0 rgba(163, 177, 198, 0.5), inset -6px -6px 10px 0 rgba(255, 255, 255, 0.5);
+    border-radius: 12px;
+    border: none;
+    outline: none;
+    padding: 0.8rem 1.2rem;
+    color: #4b5563;
+    transition: all 0.3s ease;
+}
+
+.neumorphic-inner:focus {
+    box-shadow: inset 8px 8px 12px 0 rgba(163, 177, 198, 0.6), inset -8px -8px 12px 0 rgba(255, 255, 255, 0.6);
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+h1 {
+    font-size: 1.8rem;
+    color: #374151;
+    font-weight: 800;
+}
+
+.filters {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-weight: 600;
+}
+
+select {
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.kpi-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.card h3 {
+    font-size: 1.1rem;
+    color: #6b7280;
+    margin-bottom: 0.8rem;
+    font-weight: 600;
+}
+
+.card .value {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #ff6b6b;
+}
+
+.sub-value {
+    font-size: 1rem;
+    margin-top: 0.5rem;
+    color: #10b981;
+    font-weight: 600;
+}
+
+.platform-bars {
+    display: flex;
+    gap: 15px;
+    width: 100%;
+    margin-top: 10px;
+    justify-content: center;
+}
+
+.platform-bar {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    border-radius: 50%;
+    font-size: 1.1rem;
+}
+
+#bar-baemin {
+    color: #2ac1bc;
+}
+
+#bar-coupang {
+    color: #555555;
+}
+
+#bar-yogiyo {
+    color: #fa0050;
+}
+
+.charts-grid {
+    display: grid;
+    grid-template-areas:
+        "trend trend"
+        "category channel"
+        "store store";
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+@media (max-width: 900px) {
+    .charts-grid {
+        grid-template-areas:
+            "trend"
+            "category"
+            "channel"
+            "store";
+        grid-template-columns: 1fr;
+    }
+}
+
+.chart-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 450px;
+    /* Increased height for better visibility */
+    position: relative;
+    padding: 2rem;
+    /* Increased padding */
+}
+
+.chart-container:nth-child(1) {
+    grid-area: trend;
+}
+
+.chart-container:nth-child(2) {
+    grid-area: category;
+}
+
+.chart-container:nth-child(3) {
+    grid-area: channel;
+}
+
+.chart-container:nth-child(4) {
+    grid-area: store;
+}
+
+.chart-container h3 {
+    width: 100%;
+    text-align: center;
+    /* Center chart titles */
+    margin-bottom: 2rem;
+    /* More space below title */
+    font-size: 1.3rem;
+    /* Larger font size */
+    font-weight: 800;
+    /* Bolder */
+    color: #4b5563;
+    /* Darker text */
+}
+
+.chart-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    flex-grow: 1;
+    /* Allow chart to take up remaining space */
+    min-height: 0;
+    /* Important for flex child to allow shrinking */
+}
+
+canvas {
+    max-width: 100%;
+    max-height: 100%;
+}

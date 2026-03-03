@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>경영자 대시보드 - 피자 매장 실적</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <header class="header neumorphic">
+            <h1>🍕 경영자 종합 실적 대시보드</h1>
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="store-select">매장 선택</label>
+                    <select id="store-select" class="neumorphic-inner">
+                        <option value="all">전체 매장</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="year-select">연도 선택</label>
+                    <select id="year-select" class="neumorphic-inner">
+                        <option value="all">전체 연도</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <div class="kpi-cards">
+            <div class="card neumorphic">
+                <h3>총 매출액</h3>
+                <p id="kpi-revenue" class="value">0 만원</p>
+            </div>
+            <div class="card neumorphic">
+                <h3>총 영업이익</h3>
+                <p id="kpi-profit" class="value">0 만원</p>
+                <p id="kpi-margin" class="sub-value">영업이익률: 0%</p>
+            </div>
+            <div class="card neumorphic">
+                <h3>총 주문건수</h3>
+                <p id="kpi-orders" class="value">0 건</p>
+            </div>
+            <div class="card neumorphic">
+                <h3>평균 요기요/배민/쿠팡 주문비율</h3>
+                <div class="platform-bars">
+                    <div id="bar-baemin" class="platform-bar neumorphic-inner" title="배민">배</div>
+                    <div id="bar-coupang" class="platform-bar neumorphic-inner" title="쿠팡이츠">쿠</div>
+                    <div id="bar-yogiyo" class="platform-bar neumorphic-inner" title="요기요">요</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="charts-grid">
+            <div class="chart-container neumorphic">
+                <h3>📈 월별 실적 추이</h3>
+                <div class="chart-wrapper">
+                    <canvas id="trendChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-container neumorphic">
+                <h3>🍕 매출 카테고리 비율</h3>
+                <div class="chart-wrapper">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-container neumorphic">
+                <h3>🛵 주문 채널 비율</h3>
+                <div class="chart-wrapper">
+                    <canvas id="channelChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-container neumorphic">
+                <h3>🏢 매장별 매출 기여도</h3>
+                <div class="chart-wrapper">
+                    <canvas id="storeChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data generated from Excel -->
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
